@@ -65,3 +65,13 @@ Really intended to start the software but had to fix the BOM with a few things I
 ![BOM Tabs & Research](https://cdn.hackclub.com/01a21e59-c5bf-7937-bb6e-8759349174df/IMG20261128002019.jpg)
 
 **Total time spent : 2 hours**
+
+---
+
+# 11/29/2026: Assmebly
+
+_Time spent: 1h_
+
+Couldn't spend time on this today due to my upcoming physics exam. just made all the CAD models and assmebled the drone , also posted the file on repository to get something done and preserve streak.
+
+![Assembled drone](https://cdn.hackclub.com/01a228a2-1b87-7116-b0d8-5f4bb98f97d1/Screenshot%202026-11-30%20001647.png)
