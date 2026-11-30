@@ -84,6 +84,8 @@ Couldn't spend time on this today due to my upcoming physics exam. just made all
 
 _Time spent: 2.5h_
 
-So today i did some research on the electrical and wiring part. I had some idea about the basic structure but had to read through some files and find out about electrical interference because I have no experience dealing with that. Designed the main flight circuit and added all the necessary diodes, transsitors and wiring needed to prevent eh esp32 from browning out and also found a good source , so i decided to take my primary structure from a proven design and add my own additions.
+So today i did some research on the electrical and wiring part. I had some idea about the basic structure but had to read through some files and find out about electrical interference because I have no experience dealing with that. Designed the main flight circuit and added all the necessary diodes, transsitors and wiring needed to prevent eh esp32 from browning out and also found a good source , so i decided to take my primary structure from a proven design and add my own additions. (P.S. - AI usage was higher than usual because i had to figure out a lot of stuyff and also struggled with KiCAD symbol files)
 
 ![KiCAD Schematic](https://cdn.hackclub.com/01a22dbd-0736-7492-b4a2-38645cd6c8c5/Screenshot%202026-11-30%20235743.png)
+
+**Total time spent : 2.5 hours**
