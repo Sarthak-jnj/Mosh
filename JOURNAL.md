@@ -68,10 +68,22 @@ Really intended to start the software but had to fix the BOM with a few things I
 
 ---
 
-# 11/29/2026: Assmebly
+# 11/29/2026: Assembly
 
 _Time spent: 1h_
 
 Couldn't spend time on this today due to my upcoming physics exam. just made all the CAD models and assmebled the drone , also posted the file on repository to get something done and preserve streak.
 
 ![Assembled drone](https://cdn.hackclub.com/01a228a2-1b87-7116-b0d8-5f4bb98f97d1/Screenshot%202026-11-30%20001647.png)
+
+**Total time spent : 1 hour**
+
+---
+
+# 11/30/2026: Worked on Schematics and electronics
+
+_Time spent: 2.5h_
+
+So today i did some research on the electrical and wiring part. I had some idea about the basic structure but had to read through some files and find out about electrical interference because I have no experience dealing with that. Designed the main flight circuit and added all the necessary diodes, transsitors and wiring needed to prevent eh esp32 from browning out and also found a good source , so i decided to take my primary structure from a proven design and add my own additions.
+
+![KiCAD Schematic](https://cdn.hackclub.com/01a22dbd-0736-7492-b4a2-38645cd6c8c5/Screenshot%202026-11-30%20235743.png)
