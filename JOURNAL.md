@@ -84,8 +84,20 @@ Couldn't spend time on this today due to my upcoming physics exam. just made all
 
 _Time spent: 2.5h_
 
-So today i did some research on the electrical and wiring part. I had some idea about the basic structure but had to read through some files and find out about electrical interference because I have no experience dealing with that. Designed the main flight circuit and added all the necessary diodes, transsitors and wiring needed to prevent eh esp32 from browning out and also found a good source , so i decided to take my primary structure from a proven design and add my own additions. (P.S. - AI usage was higher than usual because i had to figure out a lot of stuyff and also struggled with KiCAD symbol files)
+So today i did some research on the electrical and wiring part. I had some idea about the basic structure but had to read through some files and find out about electrical interference because I have no experience dealing with that. Designed the main flight circuit and added all the necessary diodes, transsitors and wiring needed to prevent esp32 from browning out and also found a good source , so i decided to take my primary structure from a proven design and add my own additions. (P.S. - AI usage was higher than usual because i had to figure out a lot of stuyff and also struggled with KiCAD symbol files)
 
 ![KiCAD Schematic](https://cdn.hackclub.com/01a22dbd-0736-7492-b4a2-38645cd6c8c5/Screenshot%202026-11-30%20235743.png)
 
 **Total time spent : 2.5 hours**
+
+---
+
+# 12/01/2026: Fixed a few small things
+
+_Time spent: 1h_
+
+Went over everything on my phone, made a few minor touches to CAD and schematics and added couple of capacitors in BOM. I intented to fix the assmebly by adding joints but I just could not understand Fusion's requirements and have an exam tomorrow so I'll pick it up later. I also updated the finished CAD models and Schematics into the repository (Not included in Lapse, but in Hackatime). Let's get coding from tomorrow.
+
+![KiCAD Schematics finished](https://cdn.hackclub.com/01a23326-865b-7ec0-b7ab-b2e6cb457af1/Screenshot%202026-12-02%20011738.png)
+
+**Total time spent : 1 hour**
