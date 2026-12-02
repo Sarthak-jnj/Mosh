@@ -104,10 +104,14 @@ Went over everything on my phone, made a few minor touches to CAD and schematics
 
 ---
 
+# 12/02/2026: Making the firmware
+
 _Time spent: 2h_
 
 So what did I do today? Let's see. I started working on the firmware. Made a platformIO file on VS code so some arduino libraries are usable and started working on the firmware by studing how communications between these parts work, then i made the config.h, and IMU files. ofc they're not finished yet. Probably I should be done with this in 3-4 days. (The time reflects what I spent on VS code and additional time i spent banging my head into the wall :)
 
 ![VS code photo](https://cdn.hackclub.com/01a2383f-ff20-755a-8545-2e3a8facee17/IMG20261203010226.jpg)
 
-**Total time spent: 2 hours**
+**Total time spent : 2 hours**
+
+---
