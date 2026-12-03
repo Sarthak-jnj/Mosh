@@ -11,8 +11,9 @@ class IMUManager{
         float gyroZ = 0.0f;
 
         bool begin();
-        void calibrateGyro(uint16_t samples = 1000);
+        void calibrateIMU(uint16_t Samples = 1000);
         void update(float dt);
+        void GetIMUdata();
 
     private:
         float gyroXOffset = 0.0f;
@@ -22,3 +23,11 @@ class IMUManager{
         void writeRegister(uint8_t reg, uint8_t value);
         void readRegisters(uint8_t reg, uint8_t count, uint8_t* dest);
 }
+
+#define Ax_CORRECTION_COEFFICIENT 0.98f
+#define Ay_CORRECTION_COEFFICIENT 0.98f
+#define Az_CORRECTION_COEFFICIENT 0.98f
+
+#define Gx_CORRECTION_COEFFICIENT 0.95f
+#define Gy_CORRECTION_COEFFICIENT 0.95f
+#define Gz_CORRECTION_COEFFICIENT 0.95f

@@ -115,3 +115,14 @@ So what did I do today? Let's see. I started working on the firmware. Made a pla
 **Total time spent : 2 hours**
 
 ---
+
+# 12/03/2026: Made significant progress on IMU firmware 
+
+_Time spent: 2.7h_
+
+Worked on IMU (Specifically MPU6500) communication system. Realized I was getting too heavily dependent on AI because I was struggling with structure and syntax (lack of exp), Spent over an holy hour on dRehmFlight to read it and try to understand it. Also tried to utilize proper documentation and used AI only for tasks of validating my code and ask doubts. So was finally able to design a custom structure in my own idea. Made the adequate IMU.h and IMU.cpp files to run the data flow  and implimented signal Filtering through EMA and DLPF structures to get Ready to use value for the PID loops. 
+
+![VS code imu.cpp image](https://cdn.hackclub.com/01a23b2d-7fa9-775e-97e3-453e647f7c38/IMG20261203144045.jpg)
+![VS code imu.h image](https://cdn.hackclub.com/01a23b2d-811d-7015-aad7-452b34801b5b/IMG20261203144121.jpg)
+
+**Total time spent : 2.7 hours**
