@@ -126,3 +126,13 @@ Worked on IMU (Specifically MPU6500) communication system. Realized I was gettin
 ![VS code imu.h image](https://cdn.hackclub.com/01a23b2d-811d-7015-aad7-452b34801b5b/IMG20261203144121.jpg)
 
 **Total time spent : 2.7 hours**
+
+# 12/04/2026: Finished the firmware on BMP and hence the IMU as a whole
+
+_Time spent: 3.3h_
+
+Made the firmsware for BMP280 and completed the IMU subsystem, can work on the PID loops now. I used Adafruit's documentation to code the commands and paired it with Gemini's guidance and troubleshooting with Syntax errors, which I still make a lot of. Just today I realised I Had been working with Low level Hardware registers of these peripherals rather than existing Libraries, but I'll just keep working with these, hard but teaches way more about hexadecimal and stuff. Furthermore I adapted part of code from Adafruit's low level code and integrated it into imu.cpp for the BMP280's trimming coefficient math.
+
+![VS code BMP code image](https://cdn.hackclub.com/01a24187-303c-7cc9-bb86-1900dda74324/IMG20261204201534.jpg)
+
+**Total time spent : 3.3**

@@ -11,9 +11,12 @@ class IMUManager{
         float gyroZ = 0.0f;
 
         bool begin();
-        void calibrateIMU(uint16_t Samples = 1000);
+        void calibrateMPU(uint16_t Samples = 1000);
         void update(float dt);
-        void GetIMUdata();
+        void GetMPUdata();
+        void True_MPU_Value();
+        void GetBMPdata();
+        void True_BMP_Value();
 
     private:
         float gyroXOffset = 0.0f;
