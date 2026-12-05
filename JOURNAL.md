@@ -136,3 +136,13 @@ Made the firmsware for BMP280 and completed the IMU subsystem, can work on the P
 ![VS code BMP code image](https://cdn.hackclub.com/01a24187-303c-7cc9-bb86-1900dda74324/IMG20261204201534.jpg)
 
 **Total time spent : 3.3**
+
+# 12/05/2026: Research on PID loops
+
+_Time spent: 1.2h_
+
+Yeah so I started thinking I will make PID loops today, but due to being busy I couldn't give much time. Furthermore whatever time i did give just still had me confused in the actual functioning of PID. I understood what P and D do, but not the I factor. So i stopped my lapse halfway, made the files and spent the whole time watch videos, researching on AI with contexts or on some article which i didn't get on PID loops and how they theoretically work, I cannot make something from PID unless I can simulate how the system works, and so I now have some idea what I actually does besides the "integrates error" bookish description.
+
+![PID simulation](https://cdn.hackclub.com/01a2473e-9aa3-7c3f-ac94-571304c0f577/Screenshot%202026-12-05%20225224.png)
+
+**Total time spent : 1.3 hours**
