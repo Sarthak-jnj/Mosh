@@ -151,11 +151,15 @@ Yeah so I started thinking I will make PID loops today, but due to being busy I 
 
 # 12/06/2026: Worked on PID and fixed Structural errors
 
-_Time spent: 4.8h_
+_Time spent: 5h_
 
-Ah damn today was Stressful. So my initial intent was to completely finish the Firmware , but what awaited me had something else in mind. So I started the day by starting with PID, I defined the appropriate functions in header file and coded them with whatever I knew in the cpp file.
+Ah damn today was Stressful. So my initial intent was to completely finish the Firmware , but what awaited me had something else in mind. So I started the day by starting with PID, I defined the appropriate functions in header file and coded them with whatever I knew in the cpp file. And I did a little work in main.cpp too, but it turns out I faced the problem that I didn't know which variable to use for calculation in PID and I realised the mismanagement I had done. So opening the Firmware folder as root (Since platformIO doesn't like when My overalll project folder is root); I found a hell ton of undescribed variables. Besides just the variables I had also misplaced files between private and public subparts of classes and used a few of them in wrong way. Majorly in IMU.cpp I had to rewrite a lot of logic around registeries and also made read and write command so I won't have to trigger the start/end transmission through wire everytime. After finally managing it I also went forward and arranged the variable names in corrrect domains so they can be used univerally with as clean header file as possible. and I also did the same with PID.cpp later on, which was shorter. I did not feel like doing a Lapse today since stopping and starting it is inconvinient, especially since I do work in smaller blocks. So I let Hackatime handle all the timing and just added a small overhead for the extra time it took me to brainstorm stuff (like ofc I'll have to think what's wrong and what to do before touching an already broken code lol) 
 
 ![imu.cpp Error list](https://cdn.hackclub.com/01a24c98-c7b9-7b12-93a0-f2200b3b1c62/IMG20261206221421.jpg)
-1[PID.cpp image](https://cdn.hackclub.com/01a24c98-c8e9-7214-bb9c-92750eb40486/IMG20261206233011.jpg)
+![PID.cpp image](https://cdn.hackclub.com/01a24c98-c8e9-7214-bb9c-92750eb40486/IMG20261206233011.jpg)
 
-**Total time spent : 4.8 hours**
+To end it I took a few minutes to change appearance of my assembly model and upload it.
+
+![Rendered Frame assembly](https://cdn.hackclub.com/01a24ca1-c2d0-77e5-aae5-2b7e9dd501db/Screenshot%202026-12-06%20234252.png)
+
+**Total time spent : 5 hours**
