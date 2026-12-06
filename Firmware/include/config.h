@@ -20,3 +20,7 @@
 #define PWM_FREQ 20000
 #define PWM_RESOLUTION 10
 #define PWM_MAX 1023
+
+constexpr float PID_KP = 1.0f;
+constexpr float PID_KI = 0.1f;      //Tuning will be done once parts are at hand
+constexpr float PID_KD = 2.0f;

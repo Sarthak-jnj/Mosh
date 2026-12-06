@@ -1,18 +1,18 @@
 #include <Arduino.h>
+#include "config.h"
+#include "Imu.h"
+#include "PID.h"
 
-// put function declarations here:
-int myFunction(int, int);
+IMUManager imu;
+PIDController pid;
 
 void setup() {
-  // put your setup code here, to run once:
-  int result = myFunction(2, 3);
+imu.begin();
+imu.calibrateMPU(1000);
+pid.reset()
 }
 
 void loop() {
-  // put your main code here, to run repeatedly:
+
 }
 
-// put function definitions here:
-int myFunction(int x, int y) {
-  return x + y;
-}

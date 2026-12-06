@@ -1,30 +1,47 @@
-#include "imu.h"
+#include "Imu.h"
 #include "config.h"
 #include <Wire.h>
 
+void IMUManager::writeRegister(uint8_t device,uint8_t reg, uint8_t value){
+    Wire.beginTransmission(device);
+    Wire.write(reg);
+    Wire.write(value);
+    Wire.endTransmission();
+}
+
+void IMUManager::readRegister(uint8_t device, uint8_t reg, uint8_t count, uint8_t* dest){
+    Wire.beginTransmission(device);
+    Wire.write(reg);
+    Wire.endTransmission(false);
+    Wire.requestFrom(device, count, true);
+    for (uint8_t i = 0; i < count && Wire.available(); i++) {
+        dest[i] = Wire.read();
+    }
+}
+
+
+
 bool IMUManager::begin()
 {
-    Wire.begin(PIN_SDA, PIN_SCL);
+    Wire.begin(SDA, SCL);
     Wire.setClock(400000);
 
     uint8_t MPU = 0;
-    readRegisters(0x75, 1, &MPU);
+    readRegister(MPU_ADDR, 0x75, 1, &MPU);
     if (MPU == 0xFF || MPU == 0x00)
     {
         return false;
     }
 
-    writeRegister(0x6B, 0x00); // Wake up the MPU6050
+    
+    writeRegister(MPU_ADDR, 0x6B, 0x00); // Wake up the MPU6050
     delay(50);
-    writeRegister(0x1A, 0x03); // DLPF
-    writeRegister(0x1B, 0x10); // gyro +/- 1000 deg/s
-    writeRegister(0x1C, 0x10); // accel +/- 8g
-    Wire.endtransmission();
+    writeRegister(MPU_ADDR, 0x1A, 0x03); // DLPF
+    writeRegister(MPU_ADDR, 0x1B, 0x10); // gyro +/- 1000 deg/s
+    writeRegister(MPU_ADDR, 0x1C, 0x10); // accel +/- 8g
 
-    return true;
-
-    unit_t BMP = 0;
-    readRegisters(0xD0, 1, &BMP);
+    uint8_t BMP = 0;
+    readRegister(BMP_ADDR, 0xD0, 1, &BMP);
     if (BMP == 0xFF || BMP == 0x00)
     {
         return false;
@@ -37,21 +54,27 @@ bool IMUManager::begin()
     Wire.write(0x0C);
     Wire.endTransmission();
 
-    return true;
+    Wire.beginTransmission(BMP_ADDR);
+    Wire.write(0x88);
+    Wire.endTransmission();
 
-    uint16_t dig_T1 = 0x88;
-    int16_t dig_T2 = 0x8A;
-    int16_t dig_T3 = 0x8C;
-    uint16_t dig_P1 = 0x8E;
-    int16_t dig_P2 = 0x90;
-    int16_t dig_P3 = 0x92;
-    int16_t dig_P4 = 0x94;
-    int16_t dig_P5 = 0x96;
-    int16_t dig_P6 = 0x98;
-    int16_t dig_P7 = 0x9A;
-    int16_t dig_P8 = 0x9C;
-    int16_t dig_P9 = 0x9E;
-    int32_t t_fine;
+    Wire.requestFrom(BMP_ADDR, 24);
+
+     dig_T1 = (Wire.read()) | (Wire.read() << 8);
+     dig_T2 = (Wire.read()) | (Wire.read() << 8);
+     dig_T3 = (Wire.read()) | (Wire.read() << 8);
+     dig_P1 = (Wire.read()) | (Wire.read() << 8);
+     dig_P2 = (Wire.read()) | (Wire.read() << 8);
+     dig_P3 = (Wire.read()) | (Wire.read() << 8);
+     dig_P4 = (Wire.read()) | (Wire.read() << 8);
+     dig_P5 = (Wire.read()) | (Wire.read() << 8);
+     dig_P6 = (Wire.read()) | (Wire.read() << 8);
+     dig_P7 = (Wire.read()) | (Wire.read() << 8);
+     dig_P8 = (Wire.read()) | (Wire.read() << 8);
+     dig_P9 = (Wire.read()) | (Wire.read() << 8);
+
+
+    return true;
 }
 
 bool IMUManager::GetMPUdata()
@@ -66,92 +89,98 @@ bool IMUManager::GetMPUdata()
         return false;
     }
 
-    AcX = Wire.read() << 8 | Wire.read();
-    AcY = Wire.read() << 8 | Wire.read();
-    AcZ = Wire.read() << 8 | Wire.read();
-    Tmp = Wire.read() << 8 | Wire.read();
-    GyX = Wire.read() << 8 | Wire.read();
-    GyY = Wire.read() << 8 | Wire.read();
-    GyZ = Wire.read() << 8 | Wire.read();
+    AcX = (Wire.read() << 8) | (Wire.read());
+    AcY = (Wire.read() << 8) | (Wire.read());
+    AcZ = (Wire.read() << 8) | (Wire.read());
+    Tmp = (Wire.read() << 8) | (Wire.read());
+    GyX = (Wire.read() << 8) | (Wire.read());
+    GyY = (Wire.read() << 8) | (Wire.read());
+    GyZ = (Wire.read() << 8) | (Wire.read());
 
-    AccelX = AcX / 4096.0f;
-    AccelY = AcY / 4096.0f;
-    AccelZ = AcZ / 4096.0f;
-    GyroX = GyX / 32.768f;
-    GyroY = GyY / 32.768f;
-    GyroZ = GyZ / 32.768f;
+     AccelX = AcX / 4096.0f;
+     AccelY = AcY / 4096.0f;
+     AccelZ = AcZ / 4096.0f;
+     GyroX = GyX / 32.768f;
+     GyroY = GyY / 32.768f;
+     GyroZ = GyZ / 32.768f;
 
-    AccelX_smooth = AccelX_smooth * Ax_CORRECTION_COEFFICIENT + AccelX * (1.0f - Ax_CORRECTION_COEFFICIENT);
-    AccelY_smooth = AccelY_smooth * Ay_CORRECTION_COEFFICIENT + AccelY * (1.0f - Ay_CORRECTION_COEFFICIENT);
-    AccelZ_smooth = AccelZ_smooth * Az_CORRECTION_COEFFICIENT + AccelZ * (1.0f - Az_CORRECTION_COEFFICIENT);
-    GyroX_smooth = GyroX_smooth * Gx_CORRECTION_COEFFICIENT + GyroX * (1.0f - Gx_CORRECTION_COEFFICIENT);
-    GyroY_smooth = GyroY_smooth * Gy_CORRECTION_COEFFICIENT + GyroY * (1.0f - Gy_CORRECTION_COEFFICIENT);
-    GyroZ_smooth = GyroZ_smooth * Gz_CORRECTION_COEFFICIENT + GyroZ * (1.0f - Gz_CORRECTION_COEFFICIENT);
+    if (AccelZ >= 0.0f){        //To accomodate for Gravity
+        AccelZ -= 1.0f;
+    }
+    else {
+        AccelZ += 1.0f;
+    }
 
+     AccelX_smooth = AccelX_smooth * Ax_CORRECTION_COEFFICIENT + AccelX * (1.0f - Ax_CORRECTION_COEFFICIENT);
+     AccelY_smooth = AccelY_smooth * Ay_CORRECTION_COEFFICIENT + AccelY * (1.0f - Ay_CORRECTION_COEFFICIENT);
+     AccelZ_smooth = AccelZ_smooth * Az_CORRECTION_COEFFICIENT + AccelZ * (1.0f - Az_CORRECTION_COEFFICIENT);
+     GyroX_smooth = GyroX_smooth * Gx_CORRECTION_COEFFICIENT + GyroX * (1.0f - Gx_CORRECTION_COEFFICIENT);
+     GyroY_smooth = GyroY_smooth * Gy_CORRECTION_COEFFICIENT + GyroY * (1.0f - Gy_CORRECTION_COEFFICIENT);
+     GyroZ_smooth = GyroZ_smooth * Gz_CORRECTION_COEFFICIENT + GyroZ * (1.0f - Gz_CORRECTION_COEFFICIENT);
+
+   
     return true;
 }
 
-bool IMUManager::calibrateMPU(uint16_t Samples)
+void IMUManager::calibrateMPU(uint16_t Samples)
 {
 
-    AccelX_Err = 0.0f;
-    AccelY_Err = 0.0f;
-    AccelZ_Err = 0.0f;
-    GyroX_Err = 0.0f;
-    GyroY_Err = 0.0f;
-    GyroZ_Err = 0.0f;
+     AccelX_Err_C = 0.0f;
+     AccelY_Err_C = 0.0f;
+     AccelZ_Err_C = 0.0f;
+     GyroX_Err_C = 0.0f;
+     GyroY_Err_C = 0.0f;
+     GyroZ_Err_C = 0.0f;
+
+    float AccelXOffset = 0.0f;
+    float AccelYOffset = 0.0f;
+    float AccelZOffset = 0.0f;
+
+    float GyroXOffset = 0.0f;
+    float GyroYOffset = 0.0f;
+    float GyroZOffset = 0.0f;
 
     int i = 0;
     while (i < Samples)
     {
 
-        while (millis() - lastUpdate >= 10)
+        while (millis() - lastUpdate >= 10) 
         {
 
             GetMPUdata();
 
-            AccelXOffset += AccelX;
-            AccelYOffset += AccelY;
-            AccelZOffset += AccelZ;
+             AccelXOffset += AccelX;
+             AccelYOffset += AccelY;
+             AccelZOffset += AccelZ;
 
-            GyroXOffset += GyroX;
-            GyroYOffset += GyroY;
-            GyroZOffset += GyroZ;
+             GyroXOffset += GyroX;
+             GyroYOffset += GyroY;
+             GyroZOffset += GyroZ;
             i++;
 
             lastUpdate = millis();
         }
     }
-    AccelX_Err = AccelXOffset / Samples;
-    AccelY_Err = AccelYOffset / Samples;
-    AccelZ_Err = AccelZOffset / Samples;
-    GyroX_Err = GyroXOffset / Samples;
-    GyroY_Err = GyroYOffset / Samples;
-    GyroZ_Err = GyroZOffset / Samples;
-
-    if (AccelZ >= 0.0f)
-    {
-        AccelZ_Err -= 1.0f;
-    }
-    else
-    {
-        AccelZ_Err += 1.0f;
-    }
-
-    return true;
+    AccelX_Err_C = AccelXOffset / Samples;
+    AccelY_Err_C = AccelYOffset / Samples;
+    AccelZ_Err_C = AccelZOffset / Samples;
+    GyroX_Err_C = GyroXOffset / Samples;
+    GyroY_Err_C = GyroYOffset / Samples;
+    GyroZ_Err_C = GyroZOffset / Samples;
 }
 
 bool IMUManager::True_MPU_Value()
 {
-    Ax = AccelX_smooth - AccelX_Err;
-    Ay = AccelY_smooth - AccelY_Err;
-    Az = AccelZ_smooth - AccelZ_Err;
+    Ax = AccelX_smooth - AccelX_Err_C;
+    Ay = AccelY_smooth - AccelY_Err_C;
+    Az = AccelZ_smooth - AccelZ_Err_C;
 
-    Gx = GyroX_smooth - GyroX_Err;
-    Gy = GyroY_smooth - GyroY_Err;
-    Gz = GyroZ_smooth - GyroZ_Err;
+    Gx = GyroX_smooth - GyroX_Err_C;
+    Gy = GyroY_smooth - GyroY_Err_C;
+    Gz = GyroZ_smooth - GyroZ_Err_C;
 
     Tmp = (Tmp - 10.0f) / 333.8f + 21.0f;
+
     return true;
 }
 

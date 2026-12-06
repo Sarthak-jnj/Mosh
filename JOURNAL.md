@@ -146,3 +146,16 @@ Yeah so I started thinking I will make PID loops today, but due to being busy I 
 ![PID simulation](https://cdn.hackclub.com/01a2473e-9aa3-7c3f-ac94-571304c0f577/Screenshot%202026-12-05%20225224.png)
 
 **Total time spent : 1.3 hours**
+
+---
+
+# 12/06/2026: Worked on PID and fixed Structural errors
+
+_Time spent: 4.8h_
+
+Ah damn today was Stressful. So my initial intent was to completely finish the Firmware , but what awaited me had something else in mind. So I started the day by starting with PID, I defined the appropriate functions in header file and coded them with whatever I knew in the cpp file.
+
+![imu.cpp Error list](https://cdn.hackclub.com/01a24c98-c7b9-7b12-93a0-f2200b3b1c62/IMG20261206221421.jpg)
+1[PID.cpp image](https://cdn.hackclub.com/01a24c98-c8e9-7214-bb9c-92750eb40486/IMG20261206233011.jpg)
+
+**Total time spent : 4.8 hours**
