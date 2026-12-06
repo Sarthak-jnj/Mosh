@@ -6,8 +6,8 @@ class PIDManager {
         void PIDController(float Kp, float Ki, float Kd);
         void setGains(float Kp, float Ki, float Kd);
         void reset();
-        float compute(float T_Roll, float T_Pitch, float T_Yaw, float Gx, float Gy, float Gz, float dt);
-        float PID_execution();
+        void compute(float T_Roll, float T_Pitch, float T_Yaw, float Gx, float Gy, float Gz, float dt);
+        void PID_execution();
 
         float Roll_PID;
         float Pitch_PID;
@@ -18,9 +18,6 @@ class PIDManager {
         float Ki_;
         float Kd_;
 
-        float Integral_x;
-        float Integral_y;
-        float Integral_z;
         float Last_Error_x;
         float Last_Error_y;
         float Last_Error_z;
@@ -32,8 +29,9 @@ class PIDManager {
         float Derivative_x;
         float Derivative_y;
         float Derivative_z;
+
         float Integral_x;
         float Integral_y;
         float Integral_z;
-
+        
 };

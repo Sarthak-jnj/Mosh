@@ -24,7 +24,7 @@ void PIDManager::reset(){
     Last_Error_z = 0.0f;
 }
 
-float PIDManager::compute(float T_Roll, float T_Pitch, float T_Yaw, float Gx, float Gy, float Gz, float dt){
+void PIDManager::compute(float T_Roll, float T_Pitch, float T_Yaw, float Gx, float Gy, float Gz, float dt){
     error_x = T_Roll - Gx;    //Currently setting setpoint to 0 for testing
     Integral_x += error_x * dt;
     Derivative_x = (error_x - Last_Error_x) / dt;
@@ -42,9 +42,8 @@ float PIDManager::compute(float T_Roll, float T_Pitch, float T_Yaw, float Gx, fl
     Last_Error_z = error_z;
 }
 
-float PIDManager::PID_execution(){
+void PIDManager::PID_execution(){
     Roll_PID = Kp_ * error_x + Ki_ * Integral_x + Kd_ * Derivative_x;   
     Pitch_PID = Kp_ * error_y + Ki_ * Integral_y + Kd_ * Derivative_y;
     Yaw_PID = Kp_ * error_z + Ki_ * Integral_z + Kd_ * Derivative_z;
-    return true;
 }

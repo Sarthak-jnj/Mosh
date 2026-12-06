@@ -4,12 +4,12 @@
 #include "PID.h"
 
 IMUManager imu;
-PIDController pid;
+PIDManager pid;
 
 void setup() {
 imu.begin();
 imu.calibrateMPU(1000);
-pid.reset()
+pid.reset();
 }
 
 void loop() {
