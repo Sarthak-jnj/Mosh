@@ -174,4 +174,8 @@ _P.S. I decided to try compiling it once and fixed those errors too, so adding +
 
 _Time spent: 1.5h_
 
-Everything is on Hacaktime. I finished up void loop() in main.cpp by putting in all the functions from imu.cpp and PID.cpp, furthermore I also made some adjustments regarding a few variables that were not needed, also ran a final build test, and corrected all the errors It threw.
+Everything is on Hacaktime. I finished up void loop() in main.cpp by putting in all the functions from imu.cpp and PID.cpp,  furthermore I also made some adjustments regarding a few variables that were not needed, also ran a final build test, and corrected all the errors It threw to get another success.
+
+![List of all files](https://cdn.hackclub.com/01a24fc6-b5ca-7367-a5c6-c3047e8e7d76/Screenshot%202026-12-07%20144136.png)
+
+**Total time spent : 1.5 hours**
