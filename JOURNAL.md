@@ -167,3 +167,11 @@ _P.S. I decided to try compiling it once and fixed those errors too, so adding +
 ![Compilation success](https://cdn.hackclub.com/01a24cb9-a4f9-7a9a-9b3b-2b1def7ad56c/Screenshot%202026-12-07%20002746.png)
 
 **Total time spent : 5.2 hours**
+
+---
+
+# 12/07/2026: Finished up the work on main.cpp
+
+_Time spent: 1.5h_
+
+Everything is on Hacaktime. I finished up void loop() in main.cpp by putting in all the functions from imu.cpp and PID.cpp, furthermore I also made some adjustments regarding a few variables that were not needed, also ran a final build test, and corrected all the errors It threw.

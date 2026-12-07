@@ -3,7 +3,7 @@
 
 class PIDManager {
     public:
-        void PIDController(float Kp, float Ki, float Kd);
+        void MTRController();
         void setGains(float Kp, float Ki, float Kd);
         void reset();
         void compute(float T_Roll, float T_Pitch, float T_Yaw, float Gx, float Gy, float Gz, float dt);
@@ -12,6 +12,10 @@ class PIDManager {
         float Roll_PID;
         float Pitch_PID;
         float Yaw_PID;
+
+        float Kp;
+        float Ki;
+        float Kd;
 
     private:
         float Kp_;

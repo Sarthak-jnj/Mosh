@@ -3,10 +3,12 @@
 #include <Wire.h>
 
 
-void PIDManager::PIDController(float Kp, float Ki, float Kd){ //for void setup, normal flight 
-    Kp_ = Kp;
-    Ki_ = Ki;
-    Kd_ = Kd;
+void PIDManager::MTRController(){ //for void setup, normal flight 
+
+    ledcAttach(MOTOR_1_FL, PWM_FREQ, PWM_RESOLUTION);
+    ledcAttach(MOTOR_2_FR, PWM_FREQ, PWM_RESOLUTION);
+    ledcAttach(MOTOR_3_RL, PWM_FREQ, PWM_RESOLUTION);
+    ledcAttach(MOTOR_4_RR, PWM_FREQ, PWM_RESOLUTION);
 }
 
 void PIDManager::setGains(float Kp, float Ki, float Kd){ //for void loop, only testing and tuning
@@ -43,7 +45,7 @@ void PIDManager::compute(float T_Roll, float T_Pitch, float T_Yaw, float Gx, flo
 }
 
 void PIDManager::PID_execution(){
-    Roll_PID = Kp_ * error_x + Ki_ * Integral_x + Kd_ * Derivative_x;   
-    Pitch_PID = Kp_ * error_y + Ki_ * Integral_y + Kd_ * Derivative_y;
-    Yaw_PID = Kp_ * error_z + Ki_ * Integral_z + Kd_ * Derivative_z;
+    Roll_PID = Kp * error_x + Ki * Integral_x + Kd * Derivative_x;   
+    Pitch_PID = Kp * error_y + Ki * Integral_y + Kd * Derivative_y;
+    Yaw_PID = Kp * error_z + Ki * Integral_z + Kd * Derivative_z;
 }
