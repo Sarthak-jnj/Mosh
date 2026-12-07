@@ -38,6 +38,13 @@ The project uses simple Ice cream sticks for its body cut with grooves fit into 
 
 Configurability, The drone is designed around the specific parts I'm using, but due to the material of frame being used and the method of attachment, It can easily support being configured to be even smaller, bigger or have different parts with unique dimensions without facing the problem that conventional Plastic frames do. Even custom parts may easily be added.
 
+---
+
+## Schematics:
+![Schematics.svg](https://cdn.hackclub.com/01a250cd-d283-787a-b9df-79624ad20166/Schematic.svg)
+
+---
+
 ## Firmware Overview:
 
 Instead of relying on General purpose libraries, Mosh uses a **custom register-level I2C driver (`Imu.h` / `Imu.cpp`)** and modular control loop built in PlatformIO:
@@ -47,3 +54,4 @@ Instead of relying on General purpose libraries, Mosh uses a **custom register-l
 ## BOM and Parts:
 Full sourcing links and pricing are available in [`BOM.csv`](./BOM.csv).
 An seeedStudio ESP32S3 works as the FC while MPU6500 and BMP280 act as the sensors. 4x 720 brushed motors use Gemfan 40mm propellers powered by a BetaFPV LAVA II 1S Battery and using AO3400 mosfets, 1N5819 1W Diodes & combination of resistors and capacitors to control the electric flow.
+
