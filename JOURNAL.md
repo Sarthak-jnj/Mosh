@@ -186,7 +186,7 @@ Everything is on Hacaktime. I finished up void loop() in main.cpp by putting in 
 
 _Time spent: 1.1h_
 
-Made the README.md for project funding review. Keep in mind this is not the final README.md and will be updated before the final submission. Here are are a few things I want to declare before you start going through the file -
+Made the README.md for project funding review. Keep in mind this is not the final README.md and will be updated before the final submission. Here are a few things I want to declare before you start going through the file -
 
 - Firstly, The time noted in this journal is spent making README.md, this particular entry and polishing a couple recent journals which I feel i cheaped out on when writing late at night.
 
