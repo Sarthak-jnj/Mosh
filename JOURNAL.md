@@ -36,7 +36,7 @@ Spent my time modelling the desired design into fusion 360, also made adequate c
 _Time spent: 1.5h_
 
 
-Modelled the mount for FC and sensors, followed a 40 minute video to setup a Linear Stress simulation for the frame and check it's strength. Will perform it again with actual data from in-hand parts and testings. 
+Modelled the mount for FC and sensors, followed a 40 minute video to setup a Linear Stress simulation for the frame and check it's strength. Also I did some evaluation regarding it's strength in high G manouvers with accurate weight and material chosen, turned out realtive good, mainly due to the geometry. Will perform it again with actual data from in-hand parts and testings. 
 
 ![Simulation Screenshot](https://cdn.hackclub.com/01a216c0-53bc-79ee-8269-5ad07a24def5/Screenshot%202026-11-26%20010403.png)
 
@@ -60,7 +60,7 @@ Started the Day by researching upon the structure of drone flight mechanics, fol
 
 _Time spent: 2h_
 
-Really intended to start the software but had to fix the BOM with a few things I confirmed today and god i live somewhere without a single proper e-commerce site. I spent like 3 hours just in finding sources of parts that are ready to deliver and aren't charging more for delivery than the actual product. I'm gonna pick the coding in second half of the day but I've deflated the time already because even I can't believe how it took me so long and I wasn't even building something.
+Really intended to start the software but had to fix the BOM with a few things I confirmed today and god i live somewhere without a single proper e-commerce site. I spent like 3 hours just in finding sources of parts that are ready to deliver and aren't charging more for delivery than the actual product. I'm gonna pick the coding in second half of the day but I've deflated the time already because even I can't believe how it took me so long and I wasn't even building something. I had to Source Parts from 2-3 different sites, and to do that I had to search through atleast 10 stores, Most either don't have the module in stock, overprice it significantly or cannot deliver to my location without air lifting it across half the country and adding a sweet 10x delivery charge.
 
 ![BOM Tabs & Research](https://cdn.hackclub.com/01a21e59-c5bf-7937-bb6e-8759349174df/IMG20261128002019.jpg)
 
@@ -72,7 +72,7 @@ Really intended to start the software but had to fix the BOM with a few things I
 
 _Time spent: 1h_
 
-Couldn't spend time on this today due to my upcoming physics exam. just made all the CAD models and assmebled the drone , also posted the file on repository to get something done and preserve streak.
+Couldn't spend time on this today due to my upcoming physics exam. Just made all the CAD models and assembled the drone in Fusion's assembly, also posted the file on repository to get something done and preserve streak.
 
 ![Assembled drone](https://cdn.hackclub.com/01a228a2-1b87-7116-b0d8-5f4bb98f97d1/Screenshot%202026-11-30%20001647.png)
 
@@ -179,3 +179,31 @@ Everything is on Hacaktime. I finished up void loop() in main.cpp by putting in 
 ![List of all files](https://cdn.hackclub.com/01a24fc6-b5ca-7367-a5c6-c3047e8e7d76/Screenshot%202026-12-07%20144136.png)
 
 **Total time spent : 1.5 hours**
+
+---
+
+# Funding application 🔥🗣️
+
+_Time spent: 1.1h_
+
+Made the README.md for project funding review. Keep in mind this is not the final README.md and will be updated before the final submission. Here are are a few things I want to declare before you start going through the file -
+
+- Firstly, The time noted in this journal is spent making README.md, this particular entry and polishing a couple recent journals which I feel i cheaped out on when writing late at night.
+
+- Secondly, The drone project right now is a Table top testing rig, It does not possess the required firmware to be operated wirelessly using a controller. I'm doing this because I can only Tune and validate the +/- Axes convention when I have a physical device that reponds to tilts, If i add a controlling firmware It will just force me to redo all the math with the correct coefficients and convention.
+
+- I cannot ensure whether the built object will hover with this firmware due to the reasons given above, I might find a minor mistake in my code that prevents the drone from hovering. What I can ensure you is that the strucutre I had thought of looks like this and compiles without any errors through PlatformIO.
+
+- A few values I have replaced with placeholders like 0/1 for the time being so I can link them to the required control and command structure later on.
+
+- According to my Calculations, I have spent about 45-48% of my total project time on Software (Excluding this entry), While I acknowledge it is far above the 30% for forge, My point is that A drone needs a minimum viable software to be able to fly, and since I'm not simply picking libraries off the internet but making low level register firmware and custom libraries, it will inherently take more time. Additionally I ensure I will bring this down under 35-40% when I get the hardware shipped.
+
+- I have not made a PCB board or assembly holes since I plan to experiment along with a few methods of assembly to find out the best combination of weight, strength and shock absorption. Since the frame is discardable I will only do these once I get the parts and upload them on this repository, fixing the ratio of hardware:software in the process. I might also use clay for simulated weight.
+
+- Furthermore you might also see me listing two tools, a Soldering Iron and a Rotatory Grinder , which cost a combined **$41**, which is about ~42% of my total budget. To Justify their purchase I would like to point out that having an soldering Iron is absolute necessity for this project and I broke my previous one, which would make it impossible to assemble the device if I don't have one, As for the Grinder, My point is that ice cream sticks are cut with wood grain along their length. So sharp cuts made with a standard knife will stress the corners and split the arms longitudinally, primarily due to the battery's weight in sudden manouvers. which will reduce the life of a frame by multiple times than creating a relatively smooth fillet with a grinder. Not to mention both tools are decent quality to last me through a few few hundred of project hours before failing. So i can use them right in my next forge project "Promachus" which I'll be starting alongside without needing to buy new ones on the reason that I purchased cheap-unsuable ones earlier.
+
+![Mosh render](https://cdn.hackclub.com/01a24ca1-c2d0-77e5-aae5-2b7e9dd501db/Screenshot%202026-12-06%20234252.png)
+
+Dated - December 7th 2026
+
+**Total time spent : 1.1 hours**
