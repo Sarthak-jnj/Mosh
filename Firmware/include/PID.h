@@ -13,7 +13,7 @@ class PIDManager {
         float Pitch_PID;
         float Yaw_PID;
 
-        float Kp;
+        float Kp;   
         float Ki;
         float Kd;
 

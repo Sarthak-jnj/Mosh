@@ -2,6 +2,16 @@
 #include "config.h"
 #include <Wire.h>
 
+
+float Ax = 0.0f;
+float Ay = 0.0f;
+float Az = 0.0f;
+
+float Gx = 0.0f;
+float Gy = 0.0f;
+float Gz = 0.0f;
+
+
 void IMUManager::writeRegister(uint8_t device,uint8_t reg, uint8_t value){
     Wire.beginTransmission(device);
     Wire.write(reg);

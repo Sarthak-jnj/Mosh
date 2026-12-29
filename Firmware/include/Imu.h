@@ -3,13 +3,13 @@
 
 class IMUManager {
     public:
-        float Ax = 0.0f;
-        float Ay = 0.0f;
-        float Az = 0.0f;
+        extern float Ax;
+        extern float Ay;
+        extern float Az;
 
-        float Gx = 0.0f;
-        float Gy = 0.0f;
-        float Gz = 0.0f;
+        extern float Gx;
+        extern float Gy;
+        extern float Gz;
 
         bool begin();
         void calibrateMPU(uint16_t Samples);
