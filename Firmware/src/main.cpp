@@ -25,6 +25,9 @@ void loop() {
 
     if(millis() - Last_millis > FLIGHT_LOOP_ms){
 
+    dt = (millis() - Last_millis)/1000.0f;
+    Last_millis = millis();
+    
     imu.GetMPUdata();
 
     imu.True_MPU_Value();
@@ -48,10 +51,9 @@ void loop() {
     ledcWrite(MOTOR_3_RL, Motor_3);
     ledcWrite(MOTOR_4_RR, Motor_4);
     
-    dt = (millis() - Last_millis)/1000.0f;
-    Last_millis = millis();
-
     if(millis() - Last_Baro > BARO_LOOP_ms){
+        
+        Last_Baro = millis();
         imu.GetBMPdata();
         imu.True_BMP_Value();
     }
